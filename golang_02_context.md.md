@@ -27,3 +27,16 @@ RESTFUL请求大部分都可以用短连接，即三次握手建立链接，交�
 在golang中切片是由ptr、len、cap组成的，ptr是一个指向底层数组的指针。相对于数组，其长度是可变的。
 在往切片增加内容时，会涉及到扩容。 当大小不大于1024的时候，每次扩容cap会翻倍；当大于1024的时候，扩容量为原来的25%，直到新容量超过所需的容量为止。
 注意，每次扩容的时候，会去开辟一块新的连续内容，所以在扩容后每次的切片的地址会发生变化。
+
+# map顺序读取
+在golang中map内部是无序的，当需要按顺序获得map存储的key -value值时，应该对遍历出来的结果进行重新排序，可以利用切片对健进行排序然后输出。
+但是在go1.8之后，提供的slice sort功能使之操作简化了。可以调用 sort.Slice(ss, func(i, j int) bool进行排序。
+```golang
+//ss是一个切片，里面内容是无序的map，map的key为int类型，value可以比较
+sort.Slice(ss, func(i, j int) bool {
+        return ss[i].Value > ss[j].Value  // 降序
+        // return ss[i].Value < ss[j].Value  // 升序
+    })
+```
+
+#
